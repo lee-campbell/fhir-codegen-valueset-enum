@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, rmdirSync } from 'node:fs';
+import { existsSync, readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import type { ValueSet } from 'fhir/r5';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -13,7 +13,7 @@ describe('process tests', () => {
     logSpy.mockClear();
 
     if (existsSync(outputDirectory)) {
-      rmdirSync(outputDirectory, { recursive: true });
+      rmSync(outputDirectory, { recursive: true, force: true });
     }
   });
 

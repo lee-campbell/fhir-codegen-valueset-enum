@@ -1,4 +1,4 @@
-import { existsSync, rmdirSync } from 'node:fs';
+import { existsSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeEach, describe, expect, it } from 'vitest';
 import processInputs from '../../lib/process';
@@ -8,12 +8,12 @@ const outputDirectory = join(__dirname, '__outputs__');
 describe('End-to-end test', () => {
   beforeEach(() => {
     if (existsSync(outputDirectory)) {
-      rmdirSync(outputDirectory, { recursive: true });
+      rmSync(outputDirectory, { recursive: true, force: true });
     }
   });
   it('Retrieves the "issue-severity" ValueSet from the FHIR R5 terminology server and generates an enum.', async () => {
     await processInputs({
-      url: 'https://tx.fhir.org/r5/ValueSet/issue-severity/$expand?_format=json',
+      url: 'https://tx.fhir.org/r5/ValueSet/core-issue-severity/$expand?_format=json',
       outputDirectory,
       includeExportKeyword: true,
       enumType: 'both',
